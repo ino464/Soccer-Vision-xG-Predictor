@@ -1,3 +1,4 @@
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -49,3 +50,8 @@ print("StatsBomb:", round(log_loss(test["goal"], test["shot_statsbomb_xg"]), 3))
 # Split shots into five groups, from worst chances to best
 test["group"] = pd.qcut(test["my_xg"], 5, labels=False) + 1
 print(test.groupby("group")[["my_xg", "goal"]].mean().round(3))
+
+
+# Save the trained model so other programs can use it
+joblib.dump(model, "model.joblib")
+print("Saved model.joblib")
