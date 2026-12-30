@@ -3,3 +3,5 @@ mplsoccer
 scikit-learn==1.10.0
 fastapi
 uvicorn
+pytest
+httpx2
