@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupShuffleSplit
+from sklearn.metrics import log_loss
 
 shots = pd.read_csv("shots.csv")
 
@@ -27,3 +28,23 @@ model.fit(train[features], train["goal"])
 examples = pd.DataFrame({"distance": [12, 24, 23.3], "angle": [36.9, 18.9, 10.3]})
 examples["goal_chance"] = model.predict_proba(examples[features])[:, 1]
 print(examples)
+
+
+# Test on the hidden matches
+test = test.copy()
+test["my_xg"] = model.predict_proba(test[features])[:, 1]
+
+print("Shots tested:", len(test))
+print("Real goals:", test["goal"].sum())
+print("My expected goals:", test["my_xg"].sum().round(1))
+print("StatsBomb expected goals:", test["shot_statsbomb_xg"].sum().round(1))
+
+# Lower is better
+baseline = [train["goal"].mean()] * len(test)
+print("Same guess every time:", round(log_loss(test["goal"], baseline), 3))
+print("My model:", round(log_loss(test["goal"], test["my_xg"]), 3))
+print("StatsBomb:", round(log_loss(test["goal"], test["shot_statsbomb_xg"]), 3))
+
+# Split shots into five groups, from worst chances to best
+test["group"] = pd.qcut(test["my_xg"], 5, labels=False) + 1
+print(test.groupby("group")[["my_xg", "goal"]].mean().round(3))
