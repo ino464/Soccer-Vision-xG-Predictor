@@ -1,5 +1,7 @@
 import numpy as np
 import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import GroupShuffleSplit
 
 shots = pd.read_csv("shots.csv")
 
@@ -10,3 +12,18 @@ shots["angle"] = np.degrees(to_far_post - to_near_post)
 
 # Compare misses (0) with goals (1)
 print(shots.groupby("goal")[["distance", "angle"]].mean())
+
+# Keep 20% of the matches hidden for testing
+splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
+train_rows, test_rows = next(splitter.split(shots, groups=shots["match_id"]))
+train, test = shots.iloc[train_rows], shots.iloc[test_rows]
+
+# Learn from the training shots
+features = ["distance", "angle"]
+model = LogisticRegression()
+model.fit(train[features], train["goal"])
+
+# Predict the chance of a goal for three shots
+examples = pd.DataFrame({"distance": [12, 24, 23.3], "angle": [36.9, 18.9, 10.3]})
+examples["goal_chance"] = model.predict_proba(examples[features])[:, 1]
+print(examples)
