@@ -3,7 +3,7 @@ from statsbombpy import sb
 
 # Leverkusen 2023/24, World Cup 2022, Euro 2024
 competitions = [(9, 281), (43, 106), (55, 282)]
-columns = ["match_id", "player", "team", "location", "shot_type", "shot_outcome", "shot_statsbomb_xg", "shot_body_part"]
+columns = ["match_id", "player", "team", "location", "shot_type", "shot_outcome", "shot_statsbomb_xg", "shot_body_part", "shot_freeze_frame"]
 all_shots = []
 
 # Collect the shots from every match
@@ -23,8 +23,29 @@ shots["x"] = shots["location"].str[0]
 shots["y"] = shots["location"].str[1]
 shots["goal"] = (shots["shot_outcome"] == "Goal").astype(int)
 
+def count_blockers(shot):
+    x, y = shot["location"][:2]
+    blockers = 0
+    for person in shot["shot_freeze_frame"]:
+        is_keeper = person["position"]["name"] == "Goalkeeper"
+        if person["teammate"] or is_keeper:
+            continue  # skip this person
+        person_x, person_y = person["location"]
+        if person_x <= x:
+            continue  # behind the shooter
+        # How far along the way to the goal line they are, 0 to 1
+        progress = (person_x - x) / (120 - x)
+        left_edge = y + (36 - y) * progress
+        right_edge = y + (44 - y) * progress
+        if left_edge <= person_y <= right_edge:
+            blockers += 1
+    return blockers
+
+shots["blockers"] = shots.apply(count_blockers, axis=1)
+print(shots.groupby("blockers")["goal"].agg(["count", "mean"]))
+
 shots["distance"] = ((shots["x"] - 120) ** 2 + (shots["y"] - 40) ** 2) ** 0.5
 
 
-shots.drop(columns="location").to_csv("shots.csv", index=False)
+shots.drop(columns=["location", "shot_freeze_frame"]).to_csv("shots.csv", index=False)
 print(len(shots), "shots,", shots["goal"].sum(), "goals")
