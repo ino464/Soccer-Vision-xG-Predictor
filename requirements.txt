@@ -1,3 +1,5 @@
 statsbombpy
 mplsoccer
-scikit-learn
+scikit-learn==1.10.0
+fastapi
+uvicorn

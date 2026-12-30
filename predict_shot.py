@@ -15,5 +15,6 @@ def predict_xg(x, y, header, blockers, keeper):
     return model.predict_proba(shot)[0, 1]
 
 
-print("With keeper:", round(predict_xg(x=108, y=40, header=0, blockers=0, keeper=1), 3))
-print("Open goal:", round(predict_xg(x=108, y=40, header=0, blockers=0, keeper=0), 3))
+if __name__ == "__main__":
+    print("With keeper:", round(predict_xg(x=108, y=40, header=0, blockers=0, keeper=1), 3))
+    print("Open goal:", round(predict_xg(x=108, y=40, header=0, blockers=0, keeper=0), 3))
