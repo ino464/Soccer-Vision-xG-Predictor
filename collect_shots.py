@@ -3,7 +3,7 @@ from statsbombpy import sb
 
 # Leverkusen 2023/24, World Cup 2022, Euro 2024
 competitions = [(9, 281), (43, 106), (55, 282)]
-columns = ["match_id", "player", "team", "location", "shot_type", "shot_outcome", "shot_statsbomb_xg"]
+columns = ["match_id", "player", "team", "location", "shot_type", "shot_outcome", "shot_statsbomb_xg", "shot_body_part"]
 all_shots = []
 
 # Collect the shots from every match
