@@ -14,14 +14,14 @@ Trained on non-penalty shots from Bayer Leverkusens 2023/2024 season, World Cup 
 
 ## How it works
 
-a logistic regression model uses five features: the calculated distance to goal, the calculated angle between the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two seperate features for each) were in the way (within the calculated angle) of the goal.
+a logistic regression model uses five features: the calculated distance to goal, the calculated angle between the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two separate features for each) were in the way (within the calculated angle) of the goal.
 
 ## Running the API
 
-... 
-docker built -t soccer-xg .
+``` 
+docker build -t soccer-xg .
 docker run --rm -p 8000:8000 soccer-xg
-... 
+```
 
 Open http://127.0.0.1:8000/docs and send a shot to `POST /predict`:
 
