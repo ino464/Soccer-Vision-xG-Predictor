@@ -1,5 +1,5 @@
 # Soccer-Vision-xG-Predictor
-Predicts expected goals (xG), the chance that a shot results in a goal, and serves predicitions through an API
+Predicts expected goals (xG), the chance that a shot results in a goal, and serves predictions through an API
 
 ## Results
 
