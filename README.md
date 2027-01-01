@@ -1,6 +1,12 @@
 # Soccer-Vision-xG-Predictor
 Predicts expected goals (xG), the chance that a shot results in a goal, and serves predictions through an API
 
+## Live demo
+
+Try it in your browser: https://jeg7vjm62ww2dbgzg6xohabjdy0hrolr.lambda-url.us-east-2.on.aws/docs
+
+The first request can take up to 30 seconds while the server wakes up.
+
 ## Results
 
 Trained on non-penalty shots from Bayer Leverkusens 2023/2024 season, World Cup 2022, and Euro 2024; a total of 149 matches. 30 matches with 758 shots were kept as hidden matches for testing. Lower log loss is better.
@@ -14,7 +20,7 @@ Trained on non-penalty shots from Bayer Leverkusens 2023/2024 season, World Cup 
 
 ## How it works
 
-a logistic regression model uses five features: the calculated distance to goal, the calculated angle between the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two separate features for each) were in the way (within the calculated angle) of the goal.
+a logistic regression model uses five features: the calculated distance to goal, the calculated angle betwween the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two separate features for each) were in the way (within the calculated angle) of the goal.
 
 ## Running the API
 
