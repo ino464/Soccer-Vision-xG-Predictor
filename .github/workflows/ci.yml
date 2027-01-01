@@ -21,3 +21,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t soccer-xg .
+    
+    
+  deploy:
+    needs: [test, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    concurrency: deploy
+    env:
+      IMAGE: 406387603554.dkr.ecr.us-east-2.amazonaws.com/soccer-xg:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::406387603554:role/github-deploy-soccer-xg
+          aws-region: us-east-2
+      - uses: aws-actions/amazon-ecr-login@v2
+      - run: docker build --platform linux/amd64 --provenance=false -t "$IMAGE" .
+      - run: docker push "$IMAGE"
+      - run: aws lambda update-function-code --function-name soccer-xg --image-uri "$IMAGE" --query LastUpdateStatus
+      - run: aws lambda wait function-updated --function-name soccer-xg
+      - run: curl --fail --max-time 60 https://jeg7vjm62ww2dbgzg6xohabjdy0hrolr.lambda-url.us-east-2.on.aws/
