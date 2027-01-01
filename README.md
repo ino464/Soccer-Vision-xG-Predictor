@@ -20,7 +20,7 @@ Trained on non-penalty shots from Bayer Leverkusens 2023/2024 season, World Cup 
 
 ## How it works
 
-a logistic regression model uses five features: the calculated distance to goal, the calculated angle betwween the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two separate features for each) were in the way (within the calculated angle) of the goal.
+a logistic regression model uses five features: the calculated distance to goal, the calculated angle between the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two separate features for each) were in the way (within the calculated angle) of the goal.
 
 ## Running the API
 
