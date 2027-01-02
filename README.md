@@ -22,6 +22,10 @@ Trained on non-penalty shots from Bayer Leverkusens 2023/2024 season, World Cup 
 
 a logistic regression model uses five features: the calculated distance to goal, the calculated angle between the posts, whether it was a header (pulled from body type data in statsbomb), how many defenders and keepers (two separate features for each) were in the way (within the calculated angle) of the goal.
 
+## Deployment
+
+Every merge to `main` runs the tests and builds the Docker image. If both pass, GitHub Actions pushes the image to Amazon ECR and updates the AWS Lambda function. GitHub signs in to AWS with short-lived OIDC credentials, so no AWS keys are stored.
+
 ## Running the API
 
 ``` 
