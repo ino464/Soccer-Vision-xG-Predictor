@@ -2,3 +2,6 @@
 .venv/
 shots.csv
 __pycache__/
+*.pt
+match.png
+detected.png
